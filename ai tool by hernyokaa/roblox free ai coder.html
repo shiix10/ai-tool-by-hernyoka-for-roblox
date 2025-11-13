@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox AI Tool - Advanced Lua Script Generator</title>
+    <meta name="description" content="Generate Roblox Lua scripts with AI - No coding required. 50+ commands, free AI, no restrictions!">
+    <link rel="stylesheet" href="roblox-styles.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="60" height="60" viewBox="0 0 50 50">
+                    <rect x="15" y="15" width="20" height="20" fill="none" stroke="url(#robloxGradient)" stroke-width="3" transform="rotate(45 25 25)"/>
+                    <defs>
+                        <linearGradient id="robloxGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>🚀 Roblox AI Tool</h1>
+            <p class="subtitle">Free AI-Powered Lua Script Generator • No Restrictions • 50+ Commands</p>
+            <div class="stats">
+                <span class="stat-item">⚡ Instant Generation</span>
+                <span class="stat-item">🔓 100% Free</span>
+                <span class="stat-item">🎯 50+ Templates</span>
+            </div>
+        </div>
+
+        <div class="main-section" id="mainSection">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="generator">🤖 AI Generator</button>
+                <button class="tab-btn" data-tab="commands">📚 Commands</button>
+                <button class="tab-btn" data-tab="examples">💡 Examples</button>
+            </div>
+
+            <div class="tab-content active" id="generator">
+                <div class="prompt-section">
+                    <h3>✨ Describe what you want to create</h3>
+                    <textarea id="promptInput" placeholder="Example: Create an advanced admin panel with player management, teleportation, and moderation tools"></textarea>
+                    
+                    <div class="quick-prompts">
+                        <span class="quick-prompt-label">Popular:</span>
+                        <button class="quick-prompt-btn" data-prompt="Create a coin collection system with a GUI counter and sound effects">💰 Coin System</button>
+                        <button class="quick-prompt-btn" data-prompt="Make a speed boost pad that increases walkspeed to 50 for 5 seconds with particle effects">⚡ Speed Pad</button>
+                        <button class="quick-prompt-btn" data-prompt="Create a teleporter that moves players to a specific location with cool effects">🚪 Teleporter</button>
+                        <button class="quick-prompt-btn" data-prompt="Make an obby checkpoint system that saves progress">🎯 Checkpoint</button>
+                        <button class="quick-prompt-btn" data-prompt="Create a sword tool with damage, animations, and special effects">⚔️ Sword Tool</button>
+                        <button class="quick-prompt-btn" data-prompt="Make an admin panel with player management and commands">👑 Admin Panel</button>
+                        <button class="quick-prompt-btn" data-prompt="Create a shop GUI where players can buy items with in-game currency">🛒 Shop System</button>
+                        <button class="quick-prompt-btn" data-prompt="Make a pet system that follows the player around">🐾 Pet System</button>
+                    </div>
+
+                    <button class="generate-btn" id="generateBtn">
+                        <span class="btn-text">Generate Code</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </div>
+
+                <div class="output-section" id="outputSection" style="display: none;">
+                    <div class="output-header">
+                        <h3>📝 Generated Code</h3>
+                        <div class="output-actions">
+                            <button class="copy-btn" id="copyBtn">📋 Copy</button>
+                            <button class="download-btn" id="downloadBtn">💾 Download</button>
+                            <button class="new-btn" id="newBtn">🔄 New</button>
+                        </div>
+                    </div>
+                    <pre><code id="codeOutput"></code></pre>
+                    
+                    <div class="instructions">
+                        <h4>🎮 How to use in Roblox Studio:</h4>
+                        <ol>
+                            <li>Click "Copy" or "Download" to get the code</li>
+                            <li>Open Roblox Studio and your game</li>
+                            <li>Insert a Script or LocalScript in the appropriate location</li>
+                            <li>Paste the code and customize as needed</li>
+                            <li>Test your game and enjoy!</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="loading-section" id="loadingSection" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>AI is generating your code...</p>
+                    <p class="loading-tip">💡 Tip: Be specific for better results!</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="commands">
+                <div class="commands-grid">
+                    <div class="command-category">
+                        <h3>🎮 Game Mechanics</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create a coin collection system">Coin System</button>
+                            <button class="command-item" data-prompt="Make a checkpoint system">Checkpoints</button>
+                            <button class="command-item" data-prompt="Create a leaderboard">Leaderboard</button>
+                            <button class="command-item" data-prompt="Make a timer system">Timer</button>
+                            <button class="command-item" data-prompt="Create a round system">Round System</button>
+                            <button class="command-item" data-prompt="Make a team system">Teams</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>⚡ Movement & Effects</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create a speed boost pad">Speed Pad</button>
+                            <button class="command-item" data-prompt="Make a jump pad">Jump Pad</button>
+                            <button class="command-item" data-prompt="Create a teleporter">Teleporter</button>
+                            <button class="command-item" data-prompt="Make a gravity changer">Gravity Zone</button>
+                            <button class="command-item" data-prompt="Create a conveyor belt">Conveyor</button>
+                            <button class="command-item" data-prompt="Make a wind zone">Wind Zone</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>🛠️ Tools & Weapons</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create a sword tool">Sword</button>
+                            <button class="command-item" data-prompt="Make a gun tool">Gun</button>
+                            <button class="command-item" data-prompt="Create a healing tool">Heal Tool</button>
+                            <button class="command-item" data-prompt="Make a building tool">Build Tool</button>
+                            <button class="command-item" data-prompt="Create a grappling hook">Grapple Hook</button>
+                            <button class="command-item" data-prompt="Make a flashlight tool">Flashlight</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>🎨 GUI & Interface</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create a custom GUI">Custom GUI</button>
+                            <button class="command-item" data-prompt="Make a shop GUI">Shop</button>
+                            <button class="command-item" data-prompt="Create an inventory system">Inventory</button>
+                            <button class="command-item" data-prompt="Make a settings menu">Settings</button>
+                            <button class="command-item" data-prompt="Create a notification system">Notifications</button>
+                            <button class="command-item" data-prompt="Make a quest GUI">Quest System</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>🏗️ Building & Tycoon</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create a tycoon button">Tycoon Button</button>
+                            <button class="command-item" data-prompt="Make a dropper system">Dropper</button>
+                            <button class="command-item" data-prompt="Create a conveyor system">Conveyor</button>
+                            <button class="command-item" data-prompt="Make a collector">Collector</button>
+                            <button class="command-item" data-prompt="Create an upgrader">Upgrader</button>
+                            <button class="command-item" data-prompt="Make a rebirth system">Rebirth</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>💀 Hazards & Traps</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create a kill brick">Kill Brick</button>
+                            <button class="command-item" data-prompt="Make a lava system">Lava</button>
+                            <button class="command-item" data-prompt="Create a spike trap">Spike Trap</button>
+                            <button class="command-item" data-prompt="Make a moving platform">Moving Platform</button>
+                            <button class="command-item" data-prompt="Create a disappearing platform">Disappearing Platform</button>
+                            <button class="command-item" data-prompt="Make a laser trap">Laser Trap</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>🎯 Advanced Systems</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create an admin panel">Admin Panel</button>
+                            <button class="command-item" data-prompt="Make a pet system">Pet System</button>
+                            <button class="command-item" data-prompt="Create a datastore system">DataStore</button>
+                            <button class="command-item" data-prompt="Make a combat system">Combat System</button>
+                            <button class="command-item" data-prompt="Create a quest system">Quest System</button>
+                            <button class="command-item" data-prompt="Make a trading system">Trading</button>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>✨ Visual Effects</h3>
+                        <div class="command-list">
+                            <button class="command-item" data-prompt="Create particle effects">Particles</button>
+                            <button class="command-item" data-prompt="Make a spinning object">Spinning Part</button>
+                            <button class="command-item" data-prompt="Create a glowing effect">Glow Effect</button>
+                            <button class="command-item" data-prompt="Make a rainbow effect">Rainbow</button>
+                            <button class="command-item" data-prompt="Create a day/night cycle">Day/Night</button>
+                            <button class="command-item" data-prompt="Make a weather system">Weather</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="examples">
+                <div class="examples-section">
+                    <h3>💡 Example Prompts</h3>
+                    <div class="example-cards">
+                        <div class="example-card">
+                            <div class="example-icon">🎮</div>
+                            <h4>Beginner</h4>
+                            <p>"Create a simple coin that gives 10 points when touched"</p>
+                            <p>"Make a door that opens when a player gets near"</p>
+                            <p>"Create a part that changes color when clicked"</p>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-icon">⚡</div>
+                            <h4>Intermediate</h4>
+                            <p>"Create a shop GUI where players can buy speed boosts with coins"</p>
+                            <p>"Make a sword that deals damage and has a cooldown"</p>
+                            <p>"Create a checkpoint system that saves player progress"</p>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-icon">🚀</div>
+                            <h4>Advanced</h4>
+                            <p>"Create a complete admin panel with player management, teleportation, and moderation tools"</p>
+                            <p>"Make a pet system where pets follow players and can be equipped/unequipped"</p>
+                            <p>"Create a datastore system that saves player data including coins, level, and inventory"</p>
+                        </div>
+                    </div>
+
+                    <div class="tips-section">
+                        <h3>💡 Tips for Better Results</h3>
+                        <ul>
+                            <li>✅ Be specific about what you want</li>
+                            <li>✅ Mention colors, numbers, and effects</li>
+                            <li>✅ Describe the behavior you want</li>
+                            <li>✅ Include GUI details if needed</li>
+                            <li>❌ Don't be too vague</li>
+                            <li>❌ Avoid asking for multiple unrelated things</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made with ❤️ for the Roblox community • 100% Free • No Restrictions</p>
+        </div>
+    </div>
+
+    <script src="roblox-script.js"></script>
+</body>
+</html>
